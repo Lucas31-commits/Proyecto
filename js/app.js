@@ -38,11 +38,21 @@
     title.textContent = "";
     textNodes.forEach((node) => {
       if (node.nodeType === Node.TEXT_NODE) {
-        [...node.textContent].forEach((character) => {
-          const span = document.createElement("span");
-          span.className = "char";
-          span.textContent = character === " " ? "\u00a0" : character;
-          title.appendChild(span);
+        node.textContent.split(/(\s+)/).forEach((part) => {
+          if (!part) return;
+          if (/^\s+$/.test(part)) {
+            title.appendChild(document.createTextNode(" "));
+            return;
+          }
+          const word = document.createElement("span");
+          word.className = "word";
+          [...part].forEach((character) => {
+            const span = document.createElement("span");
+            span.className = "char";
+            span.textContent = character;
+            word.appendChild(span);
+          });
+          title.appendChild(word);
         });
       } else {
         title.appendChild(node.cloneNode(true));

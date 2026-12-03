@@ -131,3 +131,5 @@ html[data-theme="light"] .glass-bg{display:block}
   .section-head h2{font-size:clamp(30px,9.6vw,34px)}
   .kicker,.eyebrow{font-size:10px;letter-spacing:.06em}
 }
+/* PALABRAS COMPLETAS EN TITULOS */
+.split-title .word{display:inline-block;white-space:nowrap}
