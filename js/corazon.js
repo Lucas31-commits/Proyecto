@@ -55,14 +55,26 @@
     var pos = geo.attributes.position, nor = geo.attributes.normal, col = new Float32Array(pos.count * 3), c = new THREE.Color();
     for (i = 0; i < pos.count; i++) {
       var x = pos.getX(i), y = pos.getY(i), nx = nor.getX(i), nz = nor.getZ(i);
-      var hue = 0.62 - 0.62 * Math.min(1, Math.max(0, (x + 1) / 2)) + 0.08 * nz + 0.1 * nx; // azul -> rojo/magenta
-      c.setHSL((hue + 1) % 1, 0.8, 0.62 + 0.12 * nz);
+      var hue = 0.58 + 0.38 * Math.min(1, Math.max(0, (x + 1) / 2)) + 0.04 * nz + 0.03 * nx;
+      c.setHSL((hue + 1) % 1, 0.9, 0.52 + 0.08 * nz);
       col[i * 3] = c.r; col[i * 3 + 1] = c.g; col[i * 3 + 2] = c.b;
     }
     geo.setAttribute("color", new THREE.BufferAttribute(col, 3));
     var mat = new THREE.MeshPhysicalMaterial({ vertexColors: true, roughness: 0.12, metalness: 0.05, clearcoat: 1, clearcoatRoughness: 0.08, transparent: true, opacity: 0.82 });
     var heart = new THREE.Group();
     var body = new THREE.Mesh(geo, mat); heart.add(body);
+    var arteryMat = new THREE.MeshPhysicalMaterial({ color: 0xf05e92, roughness: 0.18, metalness: 0.08, clearcoat: 1, clearcoatRoughness: 0.06, emissive: 0x4a0924, emissiveIntensity: 0.18 });
+    var veinMat = new THREE.MeshPhysicalMaterial({ color: 0x398cf5, roughness: 0.16, metalness: 0.08, clearcoat: 1, clearcoatRoughness: 0.06, emissive: 0x071d54, emissiveIntensity: 0.2 });
+    function addVessel(points, radius, material) {
+      var curve = new THREE.CatmullRomCurve3(points.map(function (p) { return new THREE.Vector3(p[0], p[1], p[2]); }));
+      heart.add(new THREE.Mesh(new THREE.TubeGeometry(curve, 48, radius, 10, false), material));
+    }
+    addVessel([[0.04, 0.48, 0.22], [-0.02, 0.8, 0.2], [-0.03, 1.08, 0.16], [0.1, 1.31, 0.12], [0.36, 1.34, 0.1], [0.53, 1.14, 0.1]], 0.09, arteryMat);
+    addVessel([[0.1, 0.9, 0.15], [0.23, 1.15, 0.14], [0.28, 1.42, 0.11]], 0.065, arteryMat);
+    addVessel([[-0.14, 0.48, 0.2], [-0.32, 0.76, 0.16], [-0.5, 0.96, 0.11], [-0.64, 0.91, 0.09], [-0.62, 0.7, 0.1]], 0.075, veinMat);
+    addVessel([[0.08, 0.38, 0.46], [0.3, 0.13, 0.49], [0.38, -0.18, 0.48], [0.57, -0.43, 0.4]], 0.024, arteryMat);
+    addVessel([[-0.08, 0.4, 0.46], [-0.31, 0.16, 0.48], [-0.43, -0.08, 0.44], [-0.66, -0.23, 0.37]], 0.022, arteryMat);
+    addVessel([[-0.42, -0.07, 0.45], [-0.24, -0.3, 0.47], [-0.16, -0.58, 0.4]], 0.018, veinMat);
     scene.add(heart);
 
     // Circuitos: trazos en angulo recto dentro del corazon, sobre la cara frontal
@@ -128,7 +140,7 @@
     S.heart.rotation.y = Math.sin(t * 0.45) * 0.38;
     S.heart.rotation.x = Math.sin(t * 0.3) * 0.08;
     S.heart.position.y = Math.sin(t * 0.7) * 0.05;
-    S.mat.opacity = 0.8 + 0.1 * b;
+    S.mat.opacity = 0.9 + 0.08 * b;
     S.lm.opacity = 0.5 + 0.5 * b; S.pm.size = 4.5 + 3 * b; S.um.size = 7 + 5 * b;
     S.halo.material.opacity = 0.45 + 0.55 * b; S.halo.scale.setScalar(1 + 0.06 * b);
     S.rings.forEach(function (r) {
