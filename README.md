@@ -24,4 +24,4 @@ Proyecto socio-tecnológico: mantenimiento correctivo a tres computadoras (2 de 
 4. Evaluación del rendimiento posterior y recomendaciones
 
 ## Ver el sitio
-https://lucas31-commits.github.io/Proyecto/
+https://lucas31-commits.github.io/Proyecto/Proyecto Lucas Castillo
