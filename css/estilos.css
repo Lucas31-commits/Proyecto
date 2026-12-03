@@ -101,6 +101,5 @@ html[data-theme="light"] .glass-bg{display:block}
 .heart-bg canvas{position:relative;width:100%;height:100%;display:block;filter:drop-shadow(0 16px 34px rgba(49,95,208,.28))}
 .heart-ecg{position:absolute;left:-8%;bottom:14%;width:116%;height:18%;fill:none;stroke:#2b6cff;stroke-width:2;stroke-linecap:round;stroke-dasharray:140 460;animation:ecg 2.4s linear infinite;filter:drop-shadow(0 0 6px rgba(43,108,255,.6))}
 @keyframes ecg{from{stroke-dashoffset:140}to{stroke-dashoffset:-460}}
-.circuit-layer{position:absolute;inset:0;pointer-events:none}
 @media(max-width:900px){.hero-copy{max-width:100%}.heart-bg{right:50%;top:62%;width:min(86vw,440px);transform:translate(50%,-50%);opacity:.6}}
 @media(prefers-reduced-motion:reduce){.heart-ecg{animation-duration:5s}}

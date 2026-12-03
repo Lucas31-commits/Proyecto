@@ -25,11 +25,14 @@ Proyecto/
 ├── css/
 │   └── estilos.css   Estilos y temas claro/oscuro
 ├── js/
-│   └── app.js        Animaciones, scroll 3D e interacción
-├── imagenes/         Fotos de los equipos (HP, DELL, Siragon)
+│   ├── app.js        Animaciones, scroll 3D e interacción
+│   └── corazon.js    Render del corazón anatómico 3D
+├── imagenes/         Fotos de los equipos y corazon.glb
 └── docs/
     └── proyecto.pdf  Documento completo del proyecto
 ```
+
+El modelo `imagenes/corazon.glb` es “Anatomical Human Heart”, de licencia CC0 (dominio público), disponible en [Mint](https://mint.gg/free-3d-models/anatomical-human-heart).
 
 ## Documento del proyecto
 El informe completo (38 páginas) está en `docs/proyecto.pdf` y también se puede ver y descargar desde el sitio web.
