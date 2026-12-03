@@ -1,9 +1,9 @@
 # Recuperando 3 computadoras
 
-Proyecto socio-tecnológico: mantenimiento correctivo a tres computadoras (2 de escritorio HP y Siragon, y una laptop DELL) ubicadas en la comunidad Morón Parte Centro, Municipio Brión, Estado Miranda.
+Proyecto sociotecnológico de mantenimiento correctivo de tres computadoras (HP, Siragon y DELL), realizado en Morón, Municipio Brión, estado Miranda.
 
-**Institución:** Universidad Politécnica Territorial Barlovento Argelia Laya (UPTBAL)
-**PNF:** Informática, Unidad Curricular Proyecto Socio-Tecnológico, Trayecto I, Sección 02
+**Institución:** UPT Barlovento Argelia Laya
+**PNF:** Informática, Trayecto I, Sección 02
 **Profesora:** Jazmina Juha
 
 ## Integrantes
@@ -13,15 +13,30 @@ Proyecto socio-tecnológico: mantenimiento correctivo a tres computadoras (2 de 
 - Robert Marcano
 - Giancarlos Espinza
 
-## Contenido
-- Sitio web con la presentación del proyecto (index.html, css/, js/)
-- Documento completo del proyecto en PDF: docs/proyecto.pdf
+## Sitio web
+https://lucas31-commits.github.io/Proyecto/
 
-## Qué incluye el proyecto
-1. Diagnóstico del hardware y software de los tres equipos
-2. Planificación del mantenimiento preventivo y correctivo
-3. Ejecución del mantenimiento
-4. Evaluación del rendimiento posterior y recomendaciones
+Página interactiva con diseño 3D, tema claro/oscuro y visor del documento del proyecto.
 
-## Ver el sitio
-https://github.com/Lucas31-commits/Proyecto/blob/main/Proyecto%20Lucas%20Castillo/index.html
+## Estructura del repositorio
+```
+Proyecto/
+├── index.html        Página principal
+├── css/
+│   └── estilos.css   Estilos y temas claro/oscuro
+├── js/
+│   └── app.js        Animaciones, scroll 3D e interacción
+├── imagenes/         Fotos de los equipos (HP, DELL, Siragon)
+└── docs/
+    └── proyecto.pdf  Documento completo del proyecto
+```
+
+## Documento del proyecto
+El informe completo (38 páginas) está en `docs/proyecto.pdf` y también se puede ver y descargar desde el sitio web.
+
+## Cómo verlo en local
+1. Descarga o clona el repositorio.
+2. Abre `index.html` en el navegador.
+
+## Tecnologías
+HTML, CSS y JavaScript. Publicado con GitHub Pages.
