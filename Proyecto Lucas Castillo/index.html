@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#050711">
+  <meta name="description" content="Proyecto Socio-Tecnológico I: mantenimiento correctivo a tres computadoras en Morón Parte Centro, municipio Brión, estado Miranda.">
+  <title>PST-I | Mantenimiento correctivo en Morón</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+  <canvas id="scene3d" class="scene-3d" aria-hidden="true"></canvas>
+  <div class="noise" aria-hidden="true"></div>
+  <div class="cursor" id="cursor" aria-hidden="true"></div>
+  <div class="cursor-trail" id="cursorTrail" aria-hidden="true"></div>
+
+  <div class="loader" id="loader" role="status" aria-label="Cargando presentación">
+    <div class="loader-mark"><span>P</span><b>ST-I</b></div>
+    <div class="loader-line"><i></i></div>
+  </div>
+
+  <div class="reading-progress" role="progressbar" aria-label="Progreso de lectura" aria-valuemin="0" aria-valuenow="0" aria-valuemax="100">
+    <span id="readingBar"></span>
+  </div>
+
+  <header class="topbar">
+    <a class="brand" href="#inicio" aria-label="Ir al inicio">
+      <span class="brand-mark">P</span>
+      <span><b>PST-I</b><small>UPTBAL · Informática</small></span>
+    </a>
+    <nav class="nav" aria-label="Navegación principal">
+      <a href="#inicio" data-section="inicio" class="active">Inicio</a>
+      <a href="#comunidad" data-section="comunidad">Comunidad</a>
+      <a href="#equipos" data-section="equipos">Equipos</a>
+      <a href="#proceso" data-section="proceso">Ejecución</a>
+      <a href="#documento" data-section="documento">Documento</a>
+      <a href="#creditos" data-section="creditos">Créditos</a>
+    </nav>
+    <button class="theme-toggle magnetic" id="themeToggle" type="button" aria-label="Cambiar tema" aria-pressed="false">
+      <span class="theme-icon" aria-hidden="true">☀</span>
+    </button>
+  </header>
+
+  <main id="main">
+    <section class="slide hero-slide" id="inicio" data-route="inicio">
+      <div class="slide-inner hero-grid">
+        <div class="hero-copy">
+          <p class="kicker reveal-type">PROYECTO SOCIO-TECNOLÓGICO I · 2025</p>
+          <h1 class="split-title" data-split>Recuperando<br><em>3 computadoras</em></h1>
+          <p class="lead">Mantenimiento correctivo a dos equipos de escritorio <b>HP y Siragon</b> y una laptop <b>DELL</b>, en Morón Parte Centro, municipio Brión, estado Miranda.</p>
+          <div class="hero-actions">
+            <a class="button primary magnetic" href="#comunidad">Explorar proyecto <span>↗</span></a>
+            <a class="button ghost magnetic" href="#equipos">Ver equipos <span>01—03</span></a>
+          </div>
+        </div>
+        <div class="orbital-card glass tilt-panel">
+          <div class="orbital-head"><span>Equipo de trabajo</span><b>05 integrantes</b></div>
+          <div class="orbit" aria-hidden="true">
+            <div class="core"><span>PST</span></div>
+            <i class="node n1">01</i><i class="node n2">02</i><i class="node n3">03</i>
+          </div>
+          <div class="team-mini">
+            <span>Isaías Meza</span><span>Gustavo Núñez</span><span>Lucas Castillo</span>
+            <span>Robert Marcano</span><span>Giancarlos Espinoza</span>
+          </div>
+        </div>
+      </div>
+      <div class="hero-foot">
+        <span>UPTBAL · PNF Informática</span>
+        <span>Trayecto I · Sección 02</span>
+      </div>
+    </section>
+
+    <section class="slide" id="comunidad" data-route="comunidad">
+      <div class="slide-inner">
+        <header class="section-head">
+          <p class="kicker">01 / Contexto comunitario</p>
+          <h2 class="split-title" data-split>Morón Parte <em>Centro</em></h2>
+        </header>
+        <div class="community-grid">
+          <article class="glass community-main tilt-panel">
+            <p class="eyebrow">UBICACIÓN · BRIÓN, MIRANDA</p>
+            <h3>Una necesidad técnica situada en su comunidad.</h3>
+            <p>El proyecto pone el trabajo técnico al servicio de una necesidad cotidiana: recuperar los equipos que acompañan el estudio en el hogar de la familia Núñez.</p>
+            <div class="data-row">
+              <div><span>COMUNIDAD</span><b>Morón Parte Centro</b></div>
+              <div><span>DIRECCIÓN</span><b>Vereda 24, Casa #8</b></div>
+              <div><span>PARROQUIA</span><b>Curiepe</b></div>
+            </div>
+          </article>
+          <aside class="glass beneficiaries tilt-panel">
+            <p class="eyebrow">HOGAR BENEFICIARIO</p>
+            <h3>Familia Núñez</h3>
+            <div class="person"><b>A</b><span><strong>Guzmauri Núñez</strong><small>6 años · Educación inicial</small></span><i>Inicial</i></div>
+            <div class="person"><b>B</b><span><strong>José Núñez</strong><small>10 años · 5.º grado</small></span><i>Primaria</i></div>
+            <div class="person"><b>C</b><span><strong>Gustavo Núñez</strong><small>Estudiante universitario nocturno</small></span><i>Universitaria</i></div>
+          </aside>
+        </div>
+        <div class="community-stats">
+          <div><strong>852</strong><span>viviendas</span></div>
+          <div><strong>60</strong><span>veredas</span></div>
+          <div><strong>5</strong><span>calles principales</span></div>
+          <div><strong>8 km</strong><span>a Higuerote</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" id="problema" data-route="comunidad">
+      <div class="slide-inner">
+        <header class="section-head">
+          <p class="kicker">02 / Problema y objetivos</p>
+          <h2 class="split-title" data-split>Diagnosticar para <em>recuperar</em></h2>
+        </header>
+        <div class="objective-layout">
+          <article class="glass problem-card tilt-panel">
+            <span class="index">PROBLEMA</span>
+            <h3>Tres equipos con fallas distintas impedían el estudio en el hogar.</h3>
+            <p>Era necesario identificar las causas físicas y lógicas, organizar la intervención y restablecer el funcionamiento seguro de los equipos.</p>
+          </article>
+          <div class="objective-grid">
+            <article class="glass tilt-panel"><span>01</span><h3>Diagnosticar</h3><p>Identificar fallas de hardware y software.</p></article>
+            <article class="glass tilt-panel"><span>02</span><h3>Planificar</h3><p>Organizar herramientas y recursos técnicos.</p></article>
+            <article class="glass tilt-panel"><span>03</span><h3>Intervenir</h3><p>Aplicar mantenimiento correctivo y preventivo.</p></article>
+            <article class="glass tilt-panel"><span>04</span><h3>Evaluar</h3><p>Realizar pruebas de carga e inducción.</p></article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide equipment-slide" id="equipos" data-route="equipos">
+      <div class="slide-inner">
+        <header class="section-head">
+          <p class="kicker">03 / Diagnóstico por equipo</p>
+          <h2 class="split-title" data-split>Tres equipos, <em>tres soluciones</em></h2>
+        </header>
+        <div class="equipment-grid">
+          <article class="equipment-card glass tilt-panel">
+            <figure><button class="photo-trigger" type="button" aria-label="Ampliar laptop DELL"><img src="imagenes/Laptop%20DELL.jpg" alt="Laptop DELL del proyecto"></button></figure>
+            <div class="equipment-copy">
+              <p class="eyebrow">01 · LAPTOP DELL</p>
+              <h3>Desgaste estructural y sistema ralentizado</h3>
+              <dl><div><dt>Procesador</dt><dd>Intel Atom</dd></div><div><dt>Memoria</dt><dd>2 GB DDR3</dd></div><div><dt>Disco</dt><dd>HDD 297 GB</dd></div></dl>
+              <p><b>Acciones:</b> ajuste de carcasa, limpieza interna, formateo, Windows 7 Ultimate 32 bits, Office 2010 y Avast Free.</p>
+            </div>
+          </article>
+          <article class="equipment-card glass tilt-panel">
+            <figure><button class="photo-trigger" type="button" aria-label="Ampliar PC HP"><img src="imagenes/HP.jpg" alt="PC HP del proyecto"></button></figure>
+            <div class="equipment-copy">
+              <p class="eyebrow">02 · PC DE ESCRITORIO HP</p>
+              <h3>Sin video y falla mecánica del HDD</h3>
+              <dl><div><dt>Procesador</dt><dd>Pentium / Core</dd></div><div><dt>Memoria</dt><dd>2–4 GB DDR3</dd></div><div><dt>Disco</dt><dd>SATA 320 GB</dd></div></dl>
+              <p><b>Acciones:</b> limpieza de contactos, pasta térmica, sustitución del HDD, Windows 7 Professional 64 bits y Office 2013.</p>
+            </div>
+          </article>
+          <article class="equipment-card glass tilt-panel">
+            <figure><button class="photo-trigger" type="button" aria-label="Ampliar PC Siragon"><img src="imagenes/Siragon%20MBL.jpg" alt="PC Siragon del proyecto"></button></figure>
+            <div class="equipment-copy">
+              <p class="eyebrow">03 · PC DE ESCRITORIO SIRAGON</p>
+              <h3>Inoperatividad por sulfatación y botón trabado</h3>
+              <dl><div><dt>Procesador</dt><dd>Celeron / i3-2120</dd></div><div><dt>Memoria</dt><dd>4 GB DDR3</dd></div><div><dt>Disco</dt><dd>SATA 250 GB</dd></div></dl>
+              <p><b>Acciones:</b> reparación del micro-switch PWR_SW, limpieza dieléctrica, OpenOffice, Opera y Panda Dome Cloud.</p>
+            </div>
+          </article>
+        </div>
+        <p class="security-note">Nota técnica: los sistemas Windows 7 intervenidos ya no reciben actualizaciones de seguridad.</p>
+      </div>
+    </section>
+
+    <section class="slide" id="proceso" data-route="proceso">
+      <div class="slide-inner">
+        <header class="section-head">
+          <p class="kicker">04 / Ejecución y resultados</p>
+          <h2 class="split-title" data-split>Reparar, probar, <em>comprobar</em></h2>
+        </header>
+        <div class="process-grid">
+          <article class="glass phase tilt-panel"><span>01</span><b>REVISAR</b><h3>Diagnóstico físico y lógico</h3><p>Inspección de hardware y software.</p></article>
+          <article class="glass phase tilt-panel"><span>02</span><b>ORGANIZAR</b><h3>Herramientas y planificación</h3><p>Preparación del banco de herramientas.</p></article>
+          <article class="glass phase tilt-panel"><span>03</span><b>REPARAR</b><h3>Mantenimiento correctivo</h3><p>Limpieza, reparación y puesta a punto.</p></article>
+          <article class="glass phase tilt-panel"><span>04</span><b>COMPROBAR</b><h3>Pruebas e inducción</h3><p>Pruebas de carga por 4 horas continuas.</p></article>
+        </div>
+        <div class="results-row">
+          <article class="glass result tilt-panel"><strong>3/3</strong><span>equipos<br>operativos</span></article>
+          <article class="glass result tilt-panel"><strong>100%</strong><span>operatividad<br>reportada</span></article>
+          <article class="glass result tilt-panel"><strong>03</strong><span>niveles<br>educativos</span></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" id="recomendaciones" data-route="proceso">
+      <div class="slide-inner">
+        <header class="section-head">
+          <p class="kicker">05 / Recomendaciones</p>
+          <h2 class="split-title" data-split>Cuidar para <em>durar</em></h2>
+        </header>
+        <div class="recommend-grid">
+          <article class="glass recommendation tilt-panel"><span>H / 01</span><h3>Proteger del polvo y la humedad</h3><p>Usar fundas protectoras y evitar la exposición a humedad costera.</p></article>
+          <article class="glass recommendation tilt-panel"><span>H / 02</span><h3>Regular la alimentación</h3><p>Conectar los equipos a reguladores de voltaje AVR.</p></article>
+          <article class="glass recommendation tilt-panel"><span>H / 03</span><h3>Cuidar carcasa y bisagras</h3><p>Manipular la laptop con cuidado y evitar forzar sus bisagras.</p></article>
+          <article class="glass recommendation tilt-panel"><span>S / 04</span><h3>Escanear y respaldar</h3><p>Analizar memorias USB, respaldar archivos y apagar desde el sistema.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" id="documento" data-route="documento">
+      <div class="slide-inner">
+        <header class="section-head">
+          <p class="kicker">06 / Documento</p>
+          <h2 class="split-title" data-split>Documento del <em>proyecto</em></h2>
+        </header>
+        <div class="document-actions">
+          <a class="button primary magnetic" href="docs/proyecto.pdf" target="_blank" rel="noopener">Abrir en pestaña nueva <span>↗</span></a>
+          <a class="button ghost magnetic" href="docs/proyecto.pdf" download>Descargar PDF <span>↓</span></a>
+        </div>
+        <div class="document-viewer glass">
+          <iframe src="docs/proyecto.pdf" title="Documento PDF del proyecto" loading="lazy"></iframe>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide conclusion-slide" id="creditos" data-route="creditos">
+      <div class="slide-inner">
+        <header class="section-head">
+          <p class="kicker">06 / Conclusión y ficha académica</p>
+          <h2 class="split-title" data-split>Dar solución a <em>cada falla</em></h2>
+        </header>
+        <div class="conclusion-grid">
+          <article class="glass conclusion-card tilt-panel">
+            <p class="eyebrow">CONCLUSIÓN</p>
+            <h3>Entender la falla es el primer paso para darle solución.</h3>
+            <p>El diagnóstico permitió identificar fallas distintas en la laptop DELL, la PC HP y la PC Siragon. Las intervenciones combinadas de hardware y software concluyeron con pruebas de carga e inducción a los usuarios.</p>
+            <p>Los tres equipos quedaron operativos y recuperados para las actividades educativas de la familia Núñez.</p>
+          </article>
+          <article class="glass academic-card tilt-panel">
+            <p class="eyebrow">FICHA INSTITUCIONAL</p>
+            <h3>UPTBAL · Informática</h3>
+            <dl>
+              <div><dt>Unidad curricular</dt><dd>Proyecto Socio-Tecnológico I</dd></div>
+              <div><dt>Trayecto / Sección</dt><dd>I · 02</dd></div>
+              <div><dt>Sede</dt><dd>Higuerote, Miranda</dd></div>
+              <div><dt>Docente</dt><dd>Jazmina Juha</dd></div>
+            </dl>
+            <b class="authors-title">Equipo proyectista / 05</b>
+            <div class="authors">
+              <span>01 · Isaías Meza</span><span>02 · Gustavo Núñez</span><span>03 · Lucas Castillo</span>
+              <span>04 · Robert Marcano</span><span>05 · Giancarlos Espinoza</span>
+            </div>
+          </article>
+        </div>
+      </div>
+      <footer><span>UPTBAL · Higuerote, Estado Miranda</span><span>PST-I · Trayecto I</span></footer>
+    </section>
+  </main>
+
+  <dialog class="lightbox" id="lightbox">
+    <button type="button" id="lightboxClose" aria-label="Cerrar">×</button>
+    <img id="lightboxImage" alt="">
+    <p id="lightboxCaption"></p>
+  </dialog>
+
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/shaders/CopyShader.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/shaders/LuminosityHighPassShader.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/EffectComposer.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/RenderPass.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/ShaderPass.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/UnrealBloomPass.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+  <script defer src="js/app.js"></script>
+</body>
+</html>
