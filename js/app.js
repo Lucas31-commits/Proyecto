@@ -11,10 +11,10 @@
   const progressBar = document.querySelector(".reading-progress");
 
   let savedTheme = null;
-  try { savedTheme = localStorage.getItem("pst-theme"); } catch (error) {
+  try { savedTheme = localStorage.getItem("tema-v2"); } catch (error) {
     console.warn("No se pudo leer el tema guardado.", error);
   }
-  const initialTheme = savedTheme || (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
+  const initialTheme = savedTheme === "dark" ? "dark" : "light";
 
   const applyTheme = (theme) => {
     root.dataset.theme = theme;
@@ -27,7 +27,7 @@
   themeButton?.addEventListener("click", () => {
     const theme = root.dataset.theme === "light" ? "dark" : "light";
     applyTheme(theme);
-    try { localStorage.setItem("pst-theme", theme); } catch (error) {
+    try { localStorage.setItem("tema-v2", theme); } catch (error) {
       console.warn("No se pudo guardar el tema.", error);
     }
   });
@@ -436,8 +436,9 @@
       const routePosition = cameraPath.getPoint(progressAtStation);
       const tangent = cameraPath.getTangent(progressAtStation).normalize();
       group.position.copy(routePosition).addScaledVector(tangent, 4.8);
-      group.position.x += index % 2 ? -3.8 : 3.8;
-      group.position.y += index % 3 === 0 ? 0.8 : -0.45;
+      const sideOffset = index === 0 ? 6.8 : 3.8;
+      group.position.x += index % 2 ? -sideOffset : sideOffset;
+      group.position.y += index === 0 ? -1.4 : (index % 3 === 0 ? 0.8 : -0.45);
       const model = slide.id === "comunidad" || slide.id === "creditos"
         ? addAtom(group)
         : slide.id === "equipos"
@@ -454,7 +455,7 @@
             : addChip(group);
       const halo = new THREE.Mesh(
         new THREE.TorusGeometry(2.1, 0.012, 8, 120),
-        new THREE.MeshBasicMaterial({ color: palette[index % palette.length], transparent: true, opacity: 0.5 })
+        new THREE.MeshBasicMaterial({ color: palette[index % palette.length], transparent: true, opacity: index === 0 ? 0.3 : 0.5 })
       );
       halo.rotation.x = Math.PI * 0.36;
       group.add(halo);
@@ -729,6 +730,7 @@
       });
       particles.rotation.z = Math.sin(elapsed * 0.035) * 0.012 * idleFactor;
       if (rgbPass) rgbPass.uniforms.amount.value = (0.0012 + scrollSpeed * 0.014) * postProcessingScale;
+      if (root.dataset.theme === "light") return;
       if (composer) composer.render();
       else renderer.render(scene, camera);
     };
