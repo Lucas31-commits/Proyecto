@@ -86,21 +86,6 @@ html[data-theme="light"] .topbar{background:rgba(247,250,255,.72)}
 .security-note{position:relative;z-index:1}
 .glass-bg{position:fixed;inset:0;z-index:1;overflow:hidden;pointer-events:none;display:none}
 html[data-theme="light"] .glass-bg{display:block}
-.gb{--c1:120,220,255;--c2:49,95,208;position:absolute;display:block;border:1px solid rgba(255,255,255,.7);background:radial-gradient(circle at 30% 25%,rgba(255,255,255,.92),rgba(var(--c1),.38) 38%,rgba(var(--c2),.30) 74%,rgba(var(--c2),.12));box-shadow:inset 0 0 30px rgba(255,255,255,.5),inset -12px -16px 36px rgba(var(--c2),.28),0 24px 60px rgba(var(--c2),.30);backdrop-filter:blur(3px) saturate(150%);-webkit-backdrop-filter:blur(3px) saturate(150%)}
-.gb-sphere{border-radius:50%}
-.gb-cube{border-radius:28%}
-.gb-crystal{border-radius:18%;clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)}
-.gb-1{width:230px;height:230px;left:5%;top:12%;animation:gb-a 26s ease-in-out infinite alternate}
-.gb-2{width:150px;height:150px;right:9%;top:20%;--c1:140,245,220;--c2:8,126,112;animation:gb-b 32s ease-in-out infinite alternate}
-.gb-3{width:190px;height:190px;left:14%;bottom:10%;--c1:255,214,140;--c2:196,132,20;animation:gb-c 29s ease-in-out infinite alternate}
-.gb-4{width:170px;height:170px;right:16%;bottom:16%;--c1:239,134,218;--c2:168,59,145;animation:gb-a 35s ease-in-out infinite alternate}
-.gb-5{width:110px;height:110px;left:44%;top:8%;--c1:150,200,255;--c2:49,95,208;animation:gb-b 24s ease-in-out infinite alternate}
-.gb-6{width:120px;height:120px;right:34%;top:44%;--c1:255,190,150;--c2:214,120,40;animation:gb-c 31s ease-in-out infinite alternate}
-.gb-7{width:90px;height:90px;left:30%;top:52%;--c1:180,255,210;--c2:20,150,110;animation:gb-a 27s ease-in-out infinite alternate}
-@keyframes gb-a{0%{transform:translate(0,0)}50%{transform:translate(6vw,-9vh)}100%{transform:translate(-3vw,7vh)}}
-@keyframes gb-b{0%{transform:translate(0,0)}50%{transform:translate(-7vw,8vh)}100%{transform:translate(4vw,-6vh)}}
-@keyframes gb-c{0%{transform:translate(0,0)}50%{transform:translate(5vw,6vh)}100%{transform:translate(-5vw,-8vh)}}
-@media(max-width:900px){.gb-5,.gb-6,.gb-7{display:none}}
 @media(max-width:900px){
  body,a,button{cursor:auto}.cursor,.cursor-trail{display:none}.topbar{height:58px;backdrop-filter:none;background:rgba(8,12,26,.92)}html[data-theme="light"] .topbar{background:rgba(247,250,255,.96)}.brand small{display:none}
  .nav{position:fixed;z-index:900;right:12px;bottom:12px;left:12px;justify-content:space-around;height:58px;border-radius:18px;background:rgba(8,12,26,.88)}html[data-theme="light"] .nav{background:rgba(247,250,255,.92)}
@@ -119,14 +104,14 @@ html[data-theme="light"] .glass-bg{display:block}
  .nav{gap:2px}.nav a[data-section="inicio"]{display:none}.nav a{min-width:0;padding-inline:1px;font-size:9px;letter-spacing:-.04em}
 }
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{transition-duration:.01ms!important}.cursor,.cursor-trail{display:none}body,a,button{cursor:auto}}
-.node{animation-duration:8s}
-.n2{animation-delay:-3s}.n3{animation-delay:-5s}
-.orbit:before{animation-duration:28s}
-.orbit:after{animation-duration:38s}
-.gb-1{animation-duration:42s}
-.gb-2{animation-duration:50s}
-.gb-3{animation-duration:46s}
-.gb-4{animation-duration:48s}
-.gb-5{animation-duration:54s}
-.gb-6{animation-duration:45s}
-.gb-7{animation-duration:50s}
+.node{animation-duration:6s}
+.n2{animation-delay:-2.5s}.n3{animation-delay:-4s}
+.orbit:before{animation-duration:20s}
+.orbit:after{animation-duration:26s}
+.heart-bg{position:absolute;right:-4vw;top:50%;width:min(56vw,700px);aspect-ratio:1;transform:translateY(-46%)}
+.heart-bg canvas{width:100%;height:100%;display:block}
+.heart-ecg{position:absolute;left:-8%;bottom:14%;width:116%;height:18%;fill:none;stroke:#2b6cff;stroke-width:2;stroke-linecap:round;stroke-dasharray:140 460;animation:ecg 2.4s linear infinite;filter:drop-shadow(0 0 6px rgba(43,108,255,.6))}
+@keyframes ecg{from{stroke-dashoffset:140}to{stroke-dashoffset:-460}}
+.circuit-layer{position:absolute;inset:0;pointer-events:none}
+@media(max-width:900px){.heart-bg{right:50%;top:40%;width:min(92vw,460px);transform:translate(50%,-50%);opacity:.5}}
+@media(prefers-reduced-motion:reduce){.heart-ecg{animation-duration:5s}}
