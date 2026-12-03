@@ -103,3 +103,7 @@ html[data-theme="light"] .glass-bg{display:block}
 @keyframes ecg{from{stroke-dashoffset:140}to{stroke-dashoffset:-460}}
 @media(max-width:900px){.hero-copy{max-width:100%}.heart-bg{right:50%;top:62%;width:min(86vw,440px);transform:translate(50%,-50%);opacity:.6}}
 @media(prefers-reduced-motion:reduce){.heart-ecg{animation-duration:5s}}
+@media(max-width:640px){
+  .heart-ecg{display:none}
+  .heart-bg{top:auto;bottom:6vh;right:50%;width:min(86vw,380px);transform:translateX(50%);opacity:.25}
+}
