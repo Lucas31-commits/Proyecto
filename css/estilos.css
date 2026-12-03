@@ -118,4 +118,15 @@ html[data-theme="light"] .glass-bg{display:block}
 @media(max-width:360px){
  .nav{gap:2px}.nav a[data-section="inicio"]{display:none}.nav a{min-width:0;padding-inline:1px;font-size:9px;letter-spacing:-.04em}
 }
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}.cursor,.cursor-trail{display:none}body,a,button{cursor:auto}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{transition-duration:.01ms!important}.cursor,.cursor-trail{display:none}body,a,button{cursor:auto}}
+.node{animation-duration:14s}
+.n2{animation-delay:-5s}.n3{animation-delay:-9s}
+.orbit:before{animation-duration:45s}
+.orbit:after{animation-duration:60s}
+.gb-1{animation-duration:75s}
+.gb-2{animation-duration:90s}
+.gb-3{animation-duration:80s}
+.gb-4{animation-duration:85s}
+.gb-5{animation-duration:95s}
+.gb-6{animation-duration:80s}
+.gb-7{animation-duration:90s}
